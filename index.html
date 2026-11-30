@@ -1,0 +1,72 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ec">
+  <meta name="description" content="FM-1 본체와 JIANT FM으로 드럼과 베이스를 쌓고 88마디 미드템포 곡을 만드는 한국어 실습 가이드.">
+  <title>JIANT로 한 곡 만들기 · M-VAVE FM-1</title>
+  <link rel="stylesheet" href="./guide.css">
+</head>
+<body id="top">
+  <a class="skip" href="#panel">본문으로 이동</a>
+  <header class="mast">
+    <div class="outer mast-inner">
+      <a class="brand" href="#top"><span>M-VAVE</span> FM-1</a>
+      <a class="source" href="https://github.com/despild/MVAVE-FM1/tree/main/JIANT">GitHub 가이드 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <div class="outer">
+      <section class="cover" aria-labelledby="guide-title">
+        <div class="cover-copy">
+          <span class="edition">JIANT FM <b>V10.8.74</b></span>
+          <h1 id="guide-title"><span lang="en">JIANT</span>로<br>한 곡 만들기</h1>
+          <p>FM-1 본체에서 킥과 베이스 한 마디를 찍고,<br class="wide"> 네 트랙을 쌓아 3분 31초의 그루브를 완성한다.</p>
+          <div class="actions"><a class="button" href="#drums">첫 드럼 루프 <span aria-hidden="true">↓</span></a><a class="plain" href="#song">88마디 편곡표 <span aria-hidden="true">↘</span></a></div>
+        </div>
+        <figure class="instrument">
+          <img fetchpriority="high" width="923" height="554" src="JIANT/media/panel-orange.webp" alt="오렌지색 FM-1 전면. 트랙 노브, 네 개의 조작 노브, 시퀀서 버튼과 16개 흰 건반의 위치.">
+          <figcaption>FM-1 <span>전면 패널</span></figcaption>
+        </figure>
+      </section>
+      <div class="specs">
+        <div><span>템포</span><b>100 <small>BPM</small></b></div>
+        <div><span>박자</span><b>4/4</b></div>
+        <div><span>트랙</span><b>4</b></div>
+        <div><span>길이</span><b>88 <small>마디</small></b></div>
+      </div>
+    </div>
+    <div class="reader outer">
+      <aside class="rail"><nav aria-label="실습 목차"><h2>실습 목차</h2>{% include contents.html %}</nav></aside>
+      <details class="compact"><summary>실습 목차</summary><nav aria-label="휴대폰 실습 목차">{% include contents.html %}</nav></details>
+      <article aria-label="JIANT 실습 본문">
+        {% capture source %}{% include_relative JIANT/README.md %}{% endcapture %}
+        {% assign chapters = source | split: '<!-- chapters -->' | last | split: '<!-- end chapters -->' | first %}
+        {{ chapters | markdownify | replace: 'src="media/', 'src="JIANT/media/' | replace: '<table>', '<div class="table-scroll" tabindex="0" role="region" aria-label="실습 표"><table>' | replace: '</table>', '</table></div>' }}
+      </article>
+    </div>
+  </main>
+  <footer><div class="outer foot"><div><b>M-VAVE FM-1</b><p>JIANT FM 한국어 실습 가이드</p></div>
+    <div><a href="https://github.com/juanjiant-bit/JIANT/blob/e13c7338408c8938796edad8585e29d98d949117/docs/MANUAL.md">개발자 매뉴얼 ↗</a><a href="https://github.com/despild/MVAVE-FM1/blob/main/JIANT/media/CREDITS.md">사진과 화면 출처 ↗</a><a href="#top">맨 위로 ↑</a></div></div></footer>
+  <script>
+    const menu = document.querySelector('.compact');
+    menu.addEventListener('click', event => { if (event.target.closest('a')) menu.open = false; });
+    const links = Array.from(document.querySelectorAll('.rail a'));
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    function markSection() {
+      let current = -1;
+      sections.forEach((anchor, index) => { if (anchor && anchor.getBoundingClientRect().top <= 110) current = index; });
+      links.forEach((link, index) => {
+        if (index === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', markSection, { passive: true });
+    markSection();
+  </script>
+</body>
+</html>
