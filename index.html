@@ -16,7 +16,10 @@ layout: null
   <header class="mast">
     <div class="outer mast-inner">
       <a class="brand" href="#top"><span>M-VAVE</span> FM-1</a>
-      <a class="source" href="https://github.com/despild/MVAVE-FM1/tree/main/JIANT">GitHub 가이드 <span aria-hidden="true">↗</span></a>
+      <div class="mast-links">
+        <a class="source" href="./live-jam/">두 대로 라이브 잼</a>
+        <a class="source" href="https://github.com/despild/MVAVE-FM1/tree/main/JIANT">GitHub 가이드 <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
   <main>
@@ -52,21 +55,6 @@ layout: null
   </main>
   <footer><div class="outer foot"><div><b>M-VAVE FM-1</b><p>JIANT FM 한국어 실습 가이드</p></div>
     <div><a href="https://github.com/juanjiant-bit/JIANT/blob/e13c7338408c8938796edad8585e29d98d949117/docs/MANUAL.md">개발자 매뉴얼 ↗</a><a href="https://github.com/despild/MVAVE-FM1/blob/main/JIANT/media/CREDITS.md">사진과 화면 출처 ↗</a><a href="#top">맨 위로 ↑</a></div></div></footer>
-  <script>
-    const menu = document.querySelector('.compact');
-    menu.addEventListener('click', event => { if (event.target.closest('a')) menu.open = false; });
-    const links = Array.from(document.querySelectorAll('.rail a'));
-    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
-    function markSection() {
-      let current = -1;
-      sections.forEach((anchor, index) => { if (anchor && anchor.getBoundingClientRect().top <= 110) current = index; });
-      links.forEach((link, index) => {
-        if (index === current) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    }
-    window.addEventListener('scroll', markSection, { passive: true });
-    markSection();
-  </script>
+  {% include guide-navigation.html %}
 </body>
 </html>

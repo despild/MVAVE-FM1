@@ -1,0 +1,16 @@
+<script>
+  const menu = document.querySelector('.compact');
+  menu.addEventListener('click', event => { if (event.target.closest('a')) menu.open = false; });
+  const links = Array.from(document.querySelectorAll('.rail a'));
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  function markSection() {
+    let current = -1;
+    sections.forEach((anchor, index) => { if (anchor && anchor.getBoundingClientRect().top <= 110) current = index; });
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', markSection, { passive: true });
+  markSection();
+</script>

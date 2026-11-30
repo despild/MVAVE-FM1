@@ -16,6 +16,7 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline:3px s
 .brand { text-decoration:none; font-size:20px; letter-spacing:-.06em; font-weight:850; }
 .brand span { font-weight:550; }
 .source { font-size:14px; font-weight:650; text-decoration:none; }
+.mast-links { display:flex; align-items:center; gap:clamp(10px,2vw,28px); }
 .source:hover,.plain:hover,.foot a:hover { color:var(--rust); text-decoration:underline; }
 .cover { display:grid; grid-template-columns:.93fr 1.07fr; gap:44px; align-items:center; padding:clamp(48px,5.8vw,90px) 0 clamp(32px,4vw,62px); }
 .edition { font:700 12px/1.5 ui-monospace,"Courier New",monospace; letter-spacing:.06em; display:inline-flex; gap:10px; align-items:center; color:var(--green); }
@@ -81,6 +82,7 @@ footer { background:#e9e9de; border-top:1px solid var(--line); }
 @media(max-width:620px){
   .outer { width:calc(100% - 32px); }
   .mast-inner { height:52px; }
+  .mast-links .source { font-size:13px; }
   .cover { grid-template-columns:1fr; padding:32px 0 19px; gap:22px; }
   h1 { font-size:clamp(51px,13vw,66px); margin:13px 0; }
   .actions { margin-top:16px; }

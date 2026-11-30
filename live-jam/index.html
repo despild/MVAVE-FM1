@@ -1,0 +1,67 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ec">
+  <meta name="description" content="JIANT FM V10.8.74로 FM-1 두 대를 연결하고 드럼·베이스 루프와 건반·필터로 16마디를 연주하는 한국어 가이드.">
+  <title>FM-1 두 대로 라이브 잼 · JIANT FM</title>
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="./jam.css">
+</head>
+<body id="top">
+  <a class="skip" href="#setup">본문으로 이동</a>
+  <header class="mast">
+    <div class="outer mast-inner">
+      <a class="brand" href="../"><span>M-VAVE</span> FM-1</a>
+      <div class="mast-links">
+        <a class="source" href="../">한 대로 한 곡</a>
+        <a class="source" href="https://github.com/despild/MVAVE-FM1/blob/main/live-jam/README.md">GitHub 가이드 ↗</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="outer">
+      <section class="cover" aria-labelledby="guide-title">
+        <div class="cover-copy">
+          <h1 id="guide-title">FM-1 두 대로<br>라이브 잼</h1>
+          <p>JIANT FM V10.8.74에서 왼쪽 기기로 드럼과 베이스를 돌리고, 오른쪽 건반과 필터로 멜로디를 연주한다.</p>
+          <div class="actions">
+            <a class="button" href="#patterns">첫 루프 만들기 <span aria-hidden="true">↓</span></a>
+            <a class="plain" href="#performance">16마디 연주표 <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <figure class="jam-routing">
+          <figcaption>헤드폰 한 개로 두 대 듣기</figcaption>
+          <div class="jam-inputs">
+            <div><span><b>A</b> 드럼 · 베이스</span><img src="../JIANT/media/panel-orange.webp" width="923" height="554" alt="왼쪽 FM-1"><small>헤드폰 출력</small></div>
+            <div><span><b>B</b> 건반 · 필터</span><img src="../JIANT/media/panel-orange.webp" width="923" height="554" alt="오른쪽 FM-1"><small>헤드폰 출력</small></div>
+          </div>
+          <div class="jam-cables" aria-hidden="true"></div>
+          <div class="jam-output">믹서의 두 스테레오 입력 <span aria-hidden="true">→</span> 헤드폰</div>
+        </figure>
+      </section>
+      <div class="jam-reference">
+        <span>참고 연주</span>
+        <a href="https://www.youtube.com/watch?v=lniY6FfsZDY">Oleg Makbeat · M - VAVE FM1(first track) <span aria-hidden="true">↗</span></a>
+        <span class="jam-duration">7분 47초</span>
+      </div>
+    </div>
+    <div class="reader outer">
+      <aside class="rail"><nav aria-label="라이브 잼 목차"><h2>실습 목차</h2>{% include live-jam-contents.html %}</nav></aside>
+      <details class="compact"><summary>실습 목차</summary><nav aria-label="휴대폰 실습 목차">{% include live-jam-contents.html %}</nav></details>
+      <article aria-label="FM-1 두 대 라이브 잼 실습">
+        {% capture source %}{% include_relative README.md %}{% endcapture %}
+        {% assign chapters = source | split: '<!-- chapters -->' | last | split: '<!-- end chapters -->' | first %}
+        {{ chapters | markdownify | replace: '<table>', '<div class="table-scroll" tabindex="0" role="region" aria-label="실습 표"><table>' | replace: '</table>', '</table></div>' }}
+      </article>
+    </div>
+  </main>
+  <footer><div class="outer foot"><div><b>M-VAVE FM-1</b><p>JIANT FM 한국어 실습 가이드</p></div>
+    <div><a href="../">한 대로 한 곡 만들기</a><a href="https://github.com/despild/MVAVE-FM1/blob/main/JIANT/media/CREDITS.md">본체 사진 출처 ↗</a><a href="#top">맨 위로 ↑</a></div></div></footer>
+  {% include guide-navigation.html %}
+</body>
+</html>

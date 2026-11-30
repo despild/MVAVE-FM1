@@ -1,0 +1,28 @@
+.jam-routing {
+  padding: clamp(18px, 2.6vw, 38px);
+  background: #e5e6d9;
+  border-radius: 12px;
+  color: #2b473a;
+  text-align: center;
+}
+.jam-routing figcaption { margin-bottom: 1.6em; font-weight: 700; }
+.jam-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6%; }
+.jam-inputs span { display: block; font-size: clamp(13px, 1.1vw, 16px); }
+.jam-inputs b { margin-right: .25em; color: var(--rust); }
+.jam-inputs img { display: block; width: 100%; height: auto; margin: 10px 0 6px; }
+.jam-inputs small { display: block; font-size: 12px; }
+.jam-cables { position: relative; width: 53%; height: 14px; margin: 5px auto 12px; border: solid #677d6a; border-width: 0 1px 1px; }
+.jam-cables::after { content: ""; position: absolute; left: 50%; top: 100%; height: 12px; border-left: 1px solid #677d6a; }
+.jam-output { display: inline-block; padding: .55em 1em; border: 1px solid #a9b7a5; border-radius: 5px; font-size: 14px; font-weight: 700; }
+.jam-output span { margin-inline: .25em; }
+.jam-reference { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 15px; padding: 15px 0; border-block: 1px solid var(--line); }
+.jam-reference > span { color: var(--muted); font-size: 13px; }
+.jam-reference a { font-size: 15px; color: var(--green); font-weight: 650; }
+.jam-duration { margin-left: auto; }
+@media (max-width: 620px) {
+  .jam-routing figcaption { margin-bottom: 14px; }
+  .jam-reference { gap: 4px 10px; }
+  .jam-duration { margin-left: 0; }
+  .table-scroll table { min-width: 0; }
+  .table-scroll th, .table-scroll td { padding: 8px; word-break: normal; }
+}
